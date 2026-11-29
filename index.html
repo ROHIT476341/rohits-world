@@ -99,6 +99,109 @@
 .main-nav a:hover {
   color: #ffffff;
 }
+ 
+.visitor-counter {
+  background: linear-gradient(135deg, #100D1D, #24143B);
+  border: 1px solid #7051A6;
+  border-radius: 18px;
+  padding: 22px;
+  max-width: 340px;
+  margin: 25px auto;
+  box-shadow: 0 0 22px rgba(112, 81, 166, 0.25);
+  color: #F5D58A;
+  text-align: left;
+}
+
+.counter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.live-badge {
+  background: #174D35;
+  color: #8AFFB5;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.counter-number {
+  font-size: 38px;
+  font-weight: bold;
+  color: #F5D58A;
+  margin: 14px 0 4px;
+  letter-spacing: 2px;
+}
+
+.counter-bottom {
+  color: #B8A9CC;
+  font-size: 12px;
+}
+
+.counter-footer {
+  border-top: 1px solid #51416B;
+  margin-top: 16px;
+  padding-top: 12px;
+  color: #D8B4FE;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.visitor-counter {
+  background: linear-gradient(135deg, #100D1D, #24143B);
+  border: 1px solid #7051A6;
+  border-radius: 18px;
+  padding: 22px;
+  max-width: 340px;
+  margin: 25px auto;
+  box-shadow: 0 0 22px rgba(112, 81, 166, 0.25);
+  color: #F5D58A;
+  text-align: left;
+}
+
+.counter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.live-badge {
+  background: #174D35;
+  color: #8AFFB5;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.counter-number {
+  font-size: 38px;
+  font-weight: bold;
+  color: #F5D58A;
+  margin: 14px 0 4px;
+  letter-spacing: 2px;
+}
+
+.counter-bottom {
+  color: #B8A9CC;
+  font-size: 12px;
+}
+
+.counter-footer {
+  border-top: 1px solid #51416B;
+  margin-top: 16px;
+  padding-top: 12px;
+  color: #D8B4FE;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+    
   </style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://rohitsworld.goatcounter.com/count"
@@ -119,10 +222,22 @@ async src="//gc.zgo.at/count.js"></script>
     </nav>
 
 <div class="visitor-counter">
-  <span>👁 Visitors:</span>
-  <span id="visitor-count"></span>
-</div>
+  <div class="counter-top">
+    <span>👁 TOTAL VISITORS</span>
+    <span class="live-badge">LIVE</span>
+  </div>
 
+  <div class="counter-number" id="visitor-count">0</div>
+
+  <div class="counter-bottom">
+    People have visited Rohit's World
+  </div>
+
+  <div class="counter-footer">
+    ✦ THANK YOU FOR VISITING ✦
+  </div>
+</div>
+    
 <script>
 (function waitForCounter() {
   if (window.goatcounter &&
