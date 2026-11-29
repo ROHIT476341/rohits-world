@@ -1,0 +1,50 @@
+/* ROHIT'S WORLD - LUXURY DESIGN */
+
+.about-section {
+  padding: 90px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #080612, #1b1035, #080612);
+  color: #ffffff;
+}
+
+.about-section .eyebrow {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.about-section h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.about-section h2 span {
+  background: linear-gradient(90deg, #d4af37, #fff1a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-section p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #c9c3d8;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(90deg, #d4af37, #f5df91);
+  color: #120d20;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #d4af3760;
+}
