@@ -117,7 +117,8 @@ async src="//gc.zgo.at/count.js"></script>
         <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button>
       </div>
     </nav>
- <div class="visitor-counter">
+
+<div class="visitor-counter">
   <span>👁 Visitors:</span>
   <span id="visitor-count"></span>
 </div>
@@ -129,13 +130,33 @@ async src="//gc.zgo.at/count.js"></script>
     window.goatcounter.visit_count({
       append: '#visitor-count',
       path: 'TOTAL',
-      no_branding: true
+      no_branding: true,
+      attr: {
+        width: '170',
+        height: '60'
+      },
+      style: `
+        div {
+          border: 1px solid #d6b45c;
+          border-radius: 12px;
+          background: #160d25;
+          color: #f5dfaa;
+        }
+        #gcvc-for {
+          color: #c9b4e8;
+        }
+        #gcvc-views {
+          color: #f5d47a;
+          font-size: 24px;
+        }
+      `
     });
   } else {
     setTimeout(waitForCounter, 100);
   }
 })();
-</script>   
+</script>
+    
   </div>
 
   <main>
