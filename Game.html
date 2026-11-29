@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit World Racing</title>
+<style>
+body {
+  margin: 0;
+  background: #222;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+h2 { color: yellow; }
+#game {
+  width: 300px;
+  height: 450px;
+  background: #555;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-left: 6px solid white;
+  border-right: 6px solid white;
+}
+#car {
+  position: absolute;
+  bottom: 15px;
+  left: 125px;
+  font-size: 40px;
+}
+.enemy {
+  position: absolute;
+  font-size: 38px;
+}
+#score { font-size: 22px; }
+button {
+  padding: 14px 25px;
+  margin: 12px;
+  font-size: 20px;
+  border: 0;
+  border-radius: 10px;
+}
+#start { background: lime; }
+</style>
+</head>
+<body>
+
+<h2>🏁 ROHIT WORLD 🏁</h2>
+<h3>CAR RACING GAME</h3>
+<div id="score">Score: 0</div>
+
+<div id="game">
+  <div id="car">🏎️</div>
+</div>
+
+<button onclick="move(-1)">⬅️ LEFT</button>
+<button onclick="move(1)">RIGHT ➡️</button>
+<br>
+<button id="start" onclick="startGame()">START GAME</button>
+
+<script>
+let car = document.getElementById("car");
+let game = document.getElementById("game");
+let score = 0;
+let x = 125;
+let running = false;
+let enemies = [];
+let timer;
+
+function move(dir) {
+  if (!running) return;
+  x += dir * 25;
+  x = Math.max(0, Math.min(250, x));
+  car.style.left = x + "px";
+}
+
+function startGame() {
+  if (running) return;
+  score = 0;
+  x = 125;
+  car.style.left = x + "px";
+  document.getElementById("score").innerText = "Score: 0";
+  enemies.forEach(e => e.remove());
+  enemies = [];
+  running = true;
+  timer = setInterval(play, 30);
+}
+
+function play() {
+  if (Math.random() < 0.025) {
+    let e = document.createElement("div");
+    e.className = "enemy";
+    e.innerText = "🚗";
+    e.style.left = Math.floor(Math.random()*250) + "px";
+    e.style.top = "-45px";
+    game.appendChild(e);
+    enemies.push(e);
+  }
+
+  enemies.forEach((e) => {
+    let y = parseInt(e.style.top) + 5;
+    e.style.top = y + "px";
+
+    if (y > 390 && y < 440 &&
+        Math.abs(parseInt(e.style.left)-x) < 35) {
+      endGame();
+    }
+
+    if (y > 450) {
+      e.remove();
+      enemies = enemies.filter(a => a !== e);
+      score++;
+      document.getElementById("score").innerText =
+        "Score: " + score;
+    }
+  });
+}
+
+function endGame() {
+  running = false;
+  clearInterval(timer);
+  alert("GAME OVER! Your Score: " + score);
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+});
+</script>
+
+</body>
+</html>
