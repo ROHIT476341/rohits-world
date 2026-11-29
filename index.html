@@ -117,12 +117,25 @@ async src="//gc.zgo.at/count.js"></script>
         <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button>
       </div>
     </nav>
-    <div class="visitor-counter">
-  <span>👁</span>
-  <span>Visitors:</span>
-  <img src="https://rohitsworld.goatcounter.com/count?p=/"
-       alt="Visitor counter">
-    </div>
+ <div class="visitor-counter">
+  <span>👁 Visitors:</span>
+  <span id="visitor-count"></span>
+</div>
+
+<script>
+(function waitForCounter() {
+  if (window.goatcounter &&
+      window.goatcounter.visit_count) {
+    window.goatcounter.visit_count({
+      append: '#visitor-count',
+      path: 'TOTAL',
+      no_branding: true
+    });
+  } else {
+    setTimeout(waitForCounter, 100);
+  }
+})();
+</script>   
   </div>
 
   <main>
