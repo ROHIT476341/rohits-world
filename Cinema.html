@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinema | Rohit's World</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#090711;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px;
+  text-align:center;
+  border-bottom:1px solid #302044;
+}
+header h1{
+  color:#d4af37;
+  letter-spacing:3px;
+}
+nav a{
+  color:#ddd;
+  text-decoration:none;
+  margin:8px;
+}
+main{
+  max-width:850px;
+  margin:55px auto;
+  padding:20px;
+  text-align:center;
+}
+h2{font-size:32px}
+p{color:#bdb5ca;line-height:1.7}
+.upload{
+  display:inline-block;
+  margin:25px 0;
+  padding:15px 28px;
+  background:linear-gradient(135deg,#d4af37,#f5df91);
+  color:#160f20;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#movieInput{display:none}
+#movieName{
+  margin-top:20px;
+  overflow-wrap:anywhere;
+}
+video{
+  width:100%;
+  max-height:420px;
+  margin-top:25px;
+  border-radius:14px;
+  background:#000;
+}
+.note{
+  font-size:13px;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>ROHIT'S WORLD</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="games.html">Games</a>
+    <a href="cinema.html">Cinema</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Welcome to Cinema</h2>
+  <p>Your personal movie space. Choose a video from your device to preview it here.</p>
+
+  <label class="upload" for="movieInput">
+    ⬆ UPLOAD MOVIE
+  </label>
+
+  <input type="file" id="movieInput" accept="video/*">
+
+  <div id="movieName"></div>
+  <video id="moviePlayer" controls hidden></video>
+
+  <p class="note">
+    Upload only videos you created or have permission to use.
+    This is a local preview; the video is not permanently stored on the website.
+  </p>
+</main>
+
+<script>
+const input=document.getElementById('movieInput');
+const player=document.getElementById('moviePlayer');
+const nameBox=document.getElementById('movieName');
+let currentURL='';
+
+input.addEventListener('change',()=>{
+  const file=input.files[0];
+  if(!file)return;
+
+  if(currentURL)URL.revokeObjectURL(currentURL);
+  currentURL=URL.createObjectURL(file);
+
+  player.src=currentURL;
+  player.hidden=false;
+  nameBox.textContent='Selected: '+file.name;
+});
+</script>
+</body>
+</html>
