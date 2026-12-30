@@ -4,114 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cinema | Rohit's World</title>
+<meta name="theme-color" content="#071426">
+<title>Rohit's Cinema | Midnight Blue</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#090711;
-  color:white;
-  font-family:Arial,sans-serif;
+ margin:0;
+ background:#071426;
+ color:#fff;
+ font-family:Arial,sans-serif;
 }
 header{
-  padding:22px;
-  text-align:center;
-  border-bottom:1px solid #302044;
+ padding:20px;
+ background:#0b1d35;
+ border-bottom:1px solid #29415e;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
 }
-header h1{
-  color:#d4af37;
-  letter-spacing:3px;
-}
+.logo{font-size:22px;font-weight:bold;color:#dceaff;letter-spacing:2px}
 nav a{
-  color:#ddd;
-  text-decoration:none;
-  margin:8px;
+ color:#c7d7ec;
+ text-decoration:none;
+ margin:8px;
+ font-size:14px;
 }
-main{
-  max-width:850px;
-  margin:55px auto;
-  padding:20px;
-  text-align:center;
+.hero{
+ padding:65px 22px;
+ text-align:center;
+ background:linear-gradient(135deg,#102c50,#071426);
 }
-h2{font-size:32px}
-p{color:#bdb5ca;line-height:1.7}
-.upload{
-  display:inline-block;
-  margin:25px 0;
-  padding:15px 28px;
-  background:linear-gradient(135deg,#d4af37,#f5df91);
-  color:#160f20;
-  border-radius:30px;
-  font-weight:bold;
-  cursor:pointer;
+.hero h1{font-size:38px;color:#e4edff}
+.hero p{color:#a9bdd6}
+.search{
+ width:90%;max-width:500px;
+ padding:14px;
+ border-radius:25px;
+ border:1px solid #52749b;
+ background:#102641;
+ color:white;
+ margin-top:20px;
 }
-#movieInput{display:none}
-#movieName{
-  margin-top:20px;
-  overflow-wrap:anywhere;
+main{max-width:1100px;margin:auto;padding:25px 18px}
+h2{color:#dceaff}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{
+ padding:10px 18px;
+ border:1px solid #52749b;
+ background:#102641;
+ color:white;border-radius:20px;
+ cursor:pointer;
 }
-video{
-  width:100%;
-  max-height:420px;
-  margin-top:25px;
-  border-radius:14px;
-  background:#000;
+.categories button.active{background:#3978bd}
+.movies{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:20px;
 }
-.note{
-  font-size:13px;
-  margin-top:25px;
+.movie{
+ background:#102641;
+ border:1px solid #294766;
+ border-radius:13px;
+ overflow:hidden;
+ cursor:pointer;
+}
+.poster{
+ height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:45px;
+ background:linear-gradient(145deg,#173e68,#101a32);
+}
+.movie h3{font-size:15px;padding:0 12px}
+.movie p{font-size:12px;color:#a9bdd6;padding:0 12px 12px}
+.details{
+ display:none;
+ margin-top:25px;
+ padding:20px;
+ background:#102641;
+ border-radius:14px;
+ border:1px solid #52749b;
+}
+.details button{
+ padding:12px 20px;
+ border:0;border-radius:20px;
+ background:#4b91d6;color:white;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9db1ca;
+ border-top:1px solid #29415e;
+ margin-top:40px;
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <h1>ROHIT'S WORLD</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="explore.html">Explore</a>
-    <a href="games.html">Games</a>
-    <a href="cinema.html">Cinema</a>
-  </nav>
+ <div class="logo">ROHIT'S CINEMA</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="explore.html">Explore</a>
+  <a href="cinema.html">Cinema</a>
+ </nav>
 </header>
 
+<section class="hero">
+ <h1>WELCOME TO CINEMA</h1>
+ <p>Discover Movies. Explore Stories. Enjoy Cinema.</p>
+ <input class="search" id="search"
+ placeholder="Search your favourite movie...">
+</section>
+
 <main>
-  <h2>Welcome to Cinema</h2>
-  <p>Your personal movie space. Choose a video from your device to preview it here.</p>
+ <h2>Explore Categories</h2>
 
-  <label class="upload" for="movieInput">
-    ⬆ UPLOAD MOVIE
-  </label>
+ <div class="categories">
+  <button class="active" onclick="filterMovies('All',this)">All</button>
+  <button onclick="filterMovies('Action',this)">Action</button>
+  <button onclick="filterMovies('Drama',this)">Drama</button>
+  <button onclick="filterMovies('Comedy',this)">Comedy</button>
+  <button onclick="filterMovies('Thriller',this)">Thriller</button>
+ </div>
 
-  <input type="file" id="movieInput" accept="video/*">
+ <h2>Featured Movies</h2>
 
-  <div id="movieName"></div>
-  <video id="moviePlayer" controls hidden></video>
+ <div class="movies" id="movies">
 
-  <p class="note">
-    Upload only videos you created or have permission to use.
-    This is a local preview; the video is not permanently stored on the website.
-  </p>
+  <div class="movie" data-category="Action" onclick="showMovie('Action Collection','Action')">
+   <div class="poster">🎬</div>
+   <h3>Action Collection</h3>
+   <p>Action</p>
+  </div>
+
+  <div class="movie" data-category="Drama" onclick="showMovie('Drama Collection','Drama')">
+   <div class="poster">🎭</div>
+   <h3>Drama Collection</h3>
+   <p>Drama</p>
+  </div>
+
+  <div class="movie" data-category="Comedy" onclick="showMovie('Comedy Collection','Comedy')">
+   <div class="poster">😄</div>
+   <h3>Comedy Collection</h3>
+   <p>Comedy</p>
+  </div>
+
+  <div class="movie" data-category="Thriller" onclick="showMovie('Thriller Collection','Thriller')">
+   <div class="poster">🔍</div>
+   <h3>Thriller Collection</h3>
+   <p>Thriller</p>
+  </div>
+
+ </div>
+
+ <div class="details" id="details">
+  <h2 id="movieTitle"></h2>
+  <p id="movieCategory"></p>
+  <p>Movie information and authorized trailer will be added here.</p>
+  <button onclick="closeMovie()">Close</button>
+ </div>
 </main>
 
+<footer>
+ © 2026 ROHIT'S CINEMA | A Rohit's World Experience
+</footer>
+
 <script>
-const input=document.getElementById('movieInput');
-const player=document.getElementById('moviePlayer');
-const nameBox=document.getElementById('movieName');
-let currentURL='';
+function filterMovies(category,button){
+ document.querySelectorAll('.categories button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 
-input.addEventListener('change',()=>{
-  const file=input.files[0];
-  if(!file)return;
+ document.querySelectorAll('.movie').forEach(movie=>{
+ movie.style.display=
+ category==='All'||movie.dataset.category===category
+ ?'block':'none';
+ });
+}
 
-  if(currentURL)URL.revokeObjectURL(currentURL);
-  currentURL=URL.createObjectURL(file);
-
-  player.src=currentURL;
-  player.hidden=false;
-  nameBox.textContent='Selected: '+file.name;
+document.getElementById('search').addEventListener('input',function(){
+ const q=this.value.toLowerCase();
+ document.querySelectorAll('.movie').forEach(movie=>{
+ movie.style.display=movie.innerText.toLowerCase().includes(q)
+ ?'block':'none';
+ });
 });
+
+function showMovie(title,category){
+ document.getElementById('movieTitle').textContent=title;
+ document.getElementById('movieCategory').textContent=category;
+ document.getElementById('details').style.display='block';
+ document.getElementById('details').scrollIntoView({behavior:'smooth'});
+}
+function closeMovie(){
+ document.getElementById('details').style.display='none';
+}
 </script>
+
 </body>
 </html>
+
