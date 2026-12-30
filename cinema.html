@@ -171,42 +171,6 @@ footer{
   <button onclick="closeMovie()">Close</button>
  </div>
 </main>
-
-<footer>
- © 2026 ROHIT'S CINEMA | A Rohit's World Experience
-</footer>
-
-<script>
-function filterMovies(category,button){
- document.querySelectorAll('.categories button')
- .forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
-
- document.querySelectorAll('.movie').forEach(movie=>{
- movie.style.display=
- category==='All'||movie.dataset.category===category
- ?'block':'none';
- });
-}
-
-document.getElementById('search').addEventListener('input',function(){
- const q=this.value.toLowerCase();
- document.querySelectorAll('.movie').forEach(movie=>{
- movie.style.display=movie.innerText.toLowerCase().includes(q)
- ?'block':'none';
- });
-});
-
-function showMovie(title,category){
- document.getElementById('movieTitle').textContent=title;
- document.getElementById('movieCategory').textContent=category;
- document.getElementById('details').style.display='block';
- document.getElementById('details').scrollIntoView({behavior:'smooth'});
-}
-function closeMovie(){
- document.getElementById('details').style.display='none';
-}
-</script>
 <section class="jaat-movie">
   <h2>ROHIT'S CINEMA</h2>
 
@@ -251,6 +215,42 @@ function closeMovie(){
   font-size: 13px;
 }
 </style>
+<footer>
+ © 2026 ROHIT'S CINEMA | A Rohit's World Experience
+</footer>
+
+<script>
+function filterMovies(category,button){
+ document.querySelectorAll('.categories button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+
+ document.querySelectorAll('.movie').forEach(movie=>{
+ movie.style.display=
+ category==='All'||movie.dataset.category===category
+ ?'block':'none';
+ });
+}
+
+document.getElementById('search').addEventListener('input',function(){
+ const q=this.value.toLowerCase();
+ document.querySelectorAll('.movie').forEach(movie=>{
+ movie.style.display=movie.innerText.toLowerCase().includes(q)
+ ?'block':'none';
+ });
+});
+
+function showMovie(title,category){
+ document.getElementById('movieTitle').textContent=title;
+ document.getElementById('movieCategory').textContent=category;
+ document.getElementById('details').style.display='block';
+ document.getElementById('details').scrollIntoView({behavior:'smooth'});
+}
+function closeMovie(){
+ document.getElementById('details').style.display='none';
+}
+</script>
+
 </body>
 </html>
 
